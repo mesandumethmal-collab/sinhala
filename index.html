@@ -1,0 +1,556 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>සිංහල ව්‍යාකරණ පුහුණුව</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: wide two-column hero (title + progress card) over soft colour glows, floating segmented tab bar, a bold gradient banner per section, then rounded shadowed lesson and question cards. Section colours (plum / teal / orange) come from the tute. */
+:root{
+  --f-body:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",system-ui,sans-serif;
+  --f-disp:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",system-ui,sans-serif;
+  --f-num:"Space Grotesk",system-ui,sans-serif;
+  --bg:#f6f5fb; --surface:#ffffff; --surface-2:#f1eff8; --fg:#1b1625; --muted:#6b6379; --line:#e7e3f0;
+  --glass:rgba(255,255,255,.78);
+  --sandhi:#8a2a7c; --sandhi-2:#611657; --sandhi-soft:#f8eaf5;
+  --vib:#0f7270;    --vib-2:#0a504f;    --vib-soft:#e0f3f1;
+  --sam:#c4560c;    --sam-2:#963e05;    --sam-soft:#fcebdc;
+  --good:#1d7a3c; --good-soft:#e1f3e7; --bad:#b3261e; --bad-soft:#fbe5e3;
+  --on-acc:#ffffff;
+  --g1:rgba(138,42,124,.13); --g2:rgba(15,114,112,.12); --g3:rgba(196,86,12,.10);
+  --shadow:0 1px 2px rgba(45,25,75,.05),0 12px 32px rgba(45,25,75,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e0b14; --surface:#1a1424; --surface-2:#251d33; --fg:#f1ecf8; --muted:#a99fbb; --line:#352c46;
+    --glass:rgba(26,20,36,.78);
+    --sandhi:#e08fd2; --sandhi-2:#c46ab6; --sandhi-soft:#32192f;
+    --vib:#62cbc5;    --vib-2:#3fa8a2;    --vib-soft:#112b29;
+    --sam:#f29a5e;    --sam-2:#d9783a;    --sam-soft:#34200f;
+    --good:#74d392; --good-soft:#163020; --bad:#f28f87; --bad-soft:#391a18;
+    --on-acc:#15111d;
+    --g1:rgba(224,143,210,.16); --g2:rgba(98,203,197,.13); --g3:rgba(242,154,94,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e0b14; --surface:#1a1424; --surface-2:#251d33; --fg:#f1ecf8; --muted:#a99fbb; --line:#352c46;
+  --glass:rgba(26,20,36,.78);
+  --sandhi:#e08fd2; --sandhi-2:#c46ab6; --sandhi-soft:#32192f;
+  --vib:#62cbc5;    --vib-2:#3fa8a2;    --vib-soft:#112b29;
+  --sam:#f29a5e;    --sam-2:#d9783a;    --sam-soft:#34200f;
+  --good:#74d392; --good-soft:#163020; --bad:#f28f87; --bad-soft:#391a18;
+  --on-acc:#15111d;
+  --g1:rgba(224,143,210,.16); --g2:rgba(98,203,197,.13); --g3:rgba(242,154,94,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 56px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(48vmax 36vmax at 0% 0%,var(--g1),transparent 65%),
+    radial-gradient(44vmax 34vmax at 100% 6%,var(--g2),transparent 65%),
+    radial-gradient(50vmax 36vmax at 60% 100%,var(--g3),transparent 65%)}
+.wrap{max-width:980px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc,var(--sandhi));outline-offset:2px}
+.c-sandhi{color:var(--sandhi)} .c-vib{color:var(--vib)} .c-sam{color:var(--sam)}
+.sec-sandhi,.t-sandhi{--acc:var(--sandhi);--acc-2:var(--sandhi-2);--acc-soft:var(--sandhi-soft)}
+.sec-vibhakti,.t-vibhakti{--acc:var(--vib);--acc-2:var(--vib-2);--acc-soft:var(--vib-soft)}
+.sec-samasa,.t-samasa{--acc:var(--sam);--acc-2:var(--sam-2);--acc-soft:var(--sam-soft)}
+
+/* hero */
+.hero{display:grid;gap:0;padding-block:34px 14px}
+.brand{justify-self:start;margin:0;padding:4px 14px;border-radius:999px;background:var(--sandhi-soft);color:var(--sandhi);font-family:var(--f-num);font-weight:700;font-size:.78rem;letter-spacing:.1em}
+h1{margin:16px 0 8px;font-family:var(--f-disp);font-weight:800;font-size:clamp(2.7rem,12vw,4.6rem);line-height:1.22;letter-spacing:-.01em;text-wrap:balance}
+h1 span{white-space:nowrap}
+.sub{margin:0;font-size:1.05rem;color:var(--muted);max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{padding:2px 13px;border-radius:999px;background:var(--surface-2);font-size:.85rem;color:var(--muted)}
+.chips b{font-family:var(--f-num);color:var(--fg)}
+.card{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.card h2{margin:0 0 14px;font-size:.88rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.pr{display:grid;grid-template-columns:5.2rem 1fr auto;align-items:center;gap:12px;margin-bottom:12px}
+.pr b{font-weight:700}
+.bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc-2),var(--acc));border-radius:99px;transition:width .3s}
+.pr span{font-family:var(--f-num);font-size:.85rem;color:var(--muted);min-width:3.2rem;text-align:right}
+.cardfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}
+.cardfoot span{color:var(--muted)}
+@media (min-width:800px){
+  .hero{grid-template-columns:1.15fr .85fr;column-gap:36px;align-items:center}
+  .hero>*{grid-column:1}
+  .hero>.card{grid-column:2;grid-row:1 / span 4;margin-top:0}
+}
+
+/* tabs */
+#sentinel{height:0}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-block:10px 4px;padding:5px;border:1px solid var(--line);border-radius:20px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:6px 8px;border-radius:15px;color:var(--fg);text-decoration:none;font-weight:700;line-height:1.35;text-align:center;transition:background .2s,color .2s}
+.tab small{font-weight:400;font-size:.72rem;color:var(--muted)}
+.tab:hover{background:var(--acc-soft)}
+.tab[aria-current="page"]{background:linear-gradient(135deg,var(--acc),var(--acc-2));color:var(--on-acc);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
+.tab[aria-current="page"] small{color:inherit;opacity:.85}
+
+/* sections */
+.sec{padding-top:14px}
+.sec-head{position:relative;overflow:hidden;padding:24px 22px 22px;border-radius:26px;background:linear-gradient(135deg,var(--acc),var(--acc-2));color:var(--on-acc)}
+.sec-head::after{content:"";position:absolute;right:-48px;top:-64px;width:200px;height:200px;border-radius:50%;background:color-mix(in srgb,var(--on-acc) 13%,transparent)}
+.sec-head::before{content:"";position:absolute;right:56px;bottom:-70px;width:120px;height:120px;border-radius:50%;background:color-mix(in srgb,var(--on-acc) 9%,transparent)}
+.sec-head h2{position:relative;margin:0 0 2px;font-family:var(--f-disp);font-weight:800;font-size:2.2rem;line-height:1.35}
+.sec-head p{position:relative;margin:0;max-width:44ch;opacity:.92}
+.tblwrap{margin-top:16px;overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+th{font-size:.78rem;color:var(--acc);font-weight:700;background:var(--acc-soft)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap;color:var(--acc)}
+.h3{margin:28px 0 12px;font-size:1.1rem;font-weight:700}
+
+/* lessons */
+.lesson{margin-bottom:12px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.lesson summary{display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 16px;cursor:pointer;list-style:none}
+.lesson summary::-webkit-details-marker{display:none}
+.num{flex:none;min-width:42px;height:42px;padding-inline:10px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc-2));color:var(--on-acc);display:grid;place-items:center;font-family:var(--f-num);font-weight:700}
+.ttl{flex:1;min-width:0}
+.ttl small{display:block;font-size:.76rem;color:var(--muted);line-height:1.5}
+.ttl b{font-size:1.08rem;line-height:1.5;font-weight:700}
+.st{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.pill{padding:0 10px;border-radius:999px;font-size:.72rem;font-weight:600;line-height:1.7;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--sam-soft);color:var(--sam)}
+.chev{flex:none;color:var(--muted);transition:transform .2s}
+.lesson[open] .chev{transform:rotate(180deg)}
+.lesson[open] summary{border-bottom:1px solid var(--line)}
+.body{display:grid;gap:16px;padding:16px 16px 18px}
+.rule{margin:0;padding:14px 16px;border-radius:16px;background:var(--acc-soft)}
+.form{margin:-6px 0 0;font-size:.92rem;color:var(--muted)}
+.form b{color:var(--acc);font-weight:700}
+.hd{margin:0;font-size:.88rem;font-weight:700;color:var(--acc);letter-spacing:.02em}
+.exs{display:grid;gap:10px}
+.ex{padding:14px 16px;border-radius:16px;background:var(--surface-2);display:grid;gap:12px}
+.q{margin:0;font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.row .q{white-space:nowrap}
+input[type=text]{flex:1;min-width:150px;padding:9px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg)}
+input[type=text]:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+input[readonly]{opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{padding:6px 18px;min-height:40px;border:1.5px solid var(--acc,var(--sandhi));border-radius:999px;background:transparent;color:var(--acc,var(--sandhi));font-weight:600;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn.pri{background:var(--acc,var(--sandhi));color:var(--on-acc);box-shadow:0 6px 14px color-mix(in srgb,var(--acc,var(--sandhi)) 28%,transparent)}
+.btn.ghost{border-color:var(--line);color:var(--muted);font-weight:500;background:var(--surface)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.fb{margin:0;padding:8px 14px;border-radius:12px;font-size:.93rem}
+.fb.ok{background:var(--good-soft);color:var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--bad)}
+.fb.rev{background:var(--acc-soft);color:var(--fg)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:7px 16px;min-height:42px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;text-align:left;transition:border-color .15s,transform .12s}
+.opt b{color:var(--acc);margin-right:4px}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateY(-1px)}
+.opt:disabled{cursor:default;opacity:.6}
+.opt.ok,.opt.no{opacity:1}
+.opt.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opt.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt.ok b,.opt.no b{color:inherit}
+.checks{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px dashed var(--line)}
+.chk{padding:4px 14px;min-height:38px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:.88rem;cursor:pointer}
+.chk::before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:7px;border:1.5px solid currentColor;border-radius:50%;vertical-align:-1px}
+.chk[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);color:var(--fg)}
+.chk[aria-pressed="true"]::before{background:var(--acc);border-color:var(--acc)}
+
+/* past papers */
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:32px 0 12px}
+.qhead h3{margin:0;font-size:1.2rem;font-weight:700}
+.score{padding:2px 14px;border-radius:999px;background:var(--surface-2);font-size:.88rem;color:var(--muted)}
+.score b{font-family:var(--f-num);color:var(--fg)}
+.mq{margin-bottom:12px;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);display:grid;gap:12px}
+.mqh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mqn{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc-2));color:var(--on-acc);font-family:var(--f-num);font-weight:700;font-size:.9rem}
+.tag{padding:0 12px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-family:var(--f-num);font-weight:500;font-size:.8rem;line-height:1.9}
+.mos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.mo{display:flex;gap:10px;padding:10px 14px;min-height:48px;border:1.5px solid transparent;border-radius:14px;background:var(--surface-2);text-align:left;cursor:pointer;min-width:0;transition:border-color .15s,transform .12s}
+.mo .mn{flex:none;font-family:var(--f-num);font-weight:700;color:var(--acc)}
+.mo:hover:not(:disabled){border-color:var(--acc);transform:translateY(-1px)}
+.mo:disabled{cursor:default;opacity:.6}
+.mo.ok,.mo.no{opacity:1}
+.mo.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.mo.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.mo.ok .mn,.mo.no .mn{color:inherit}
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem}
+.foot b{font-family:var(--f-num);color:var(--sandhi)}
+@media (max-width:420px){.pr{grid-template-columns:4.4rem 1fr auto;gap:8px}.row .q{white-space:normal}.sec-head h2{font-size:1.9rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover,.opt:hover,.mo:hover{transform:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="brand">SINHALA with ISHAN Sir</p>
+    <h1><span class="c-sandhi">සන්ධි</span> <span class="c-vib">විභක්ති</span> <span class="c-sam">සමාස</span></h1>
+    <p class="sub">O/L සිංහල ව්‍යාකරණ · ව්‍යාකරණ පහසුයි — පුහුණු වෙන්න, A ගන්න!</p>
+    <ul class="chips">
+      <li>සන්ධි උප පාඩම් <b>11</b></li>
+      <li>විභක්ති වර්ග <b>9</b></li>
+      <li>සමාස වර්ග <b>5</b></li>
+      <li>ප්‍රශ්න පත්‍ර <b>2016–2025</b></li>
+    </ul>
+    <div class="card" id="progress">
+      <h2>ඔබේ ප්‍රගතිය</h2>
+      <div class="pr t-sandhi" data-pr="sandhi"><b class="c-sandhi">සන්ධි</b><div class="bar"><i></i></div><span></span></div>
+      <div class="pr t-vibhakti" data-pr="vibhakti"><b class="c-vib">විභක්ති</b><div class="bar"><i></i></div><span></span></div>
+      <div class="pr t-samasa" data-pr="samasa"><b class="c-sam">සමාස</b><div class="bar"><i></i></div><span></span></div>
+      <div class="cardfoot">
+        <span id="pr-mcq"></span>
+        <button type="button" class="btn ghost" id="resetall" data-act="resetall">ප්‍රගතිය මකන්න</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="sentinel"></div>
+  <nav class="tabs" id="tabs" aria-label="කොටස්">
+    <a class="tab t-sandhi" href="#sandhi" data-sec="sandhi">සන්ධි<small>උප පාඩම් 11</small></a>
+    <a class="tab t-vibhakti" href="#vibhakti" data-sec="vibhakti">විභක්ති<small>වර්ග 9</small></a>
+    <a class="tab t-samasa" href="#samasa" data-sec="samasa">සමාස<small>වර්ග 5</small></a>
+  </nav>
+
+  <main id="main"></main>
+
+  <p class="foot"><b>SINHALA with ISHAN Sir</b> · සටහන කියවන්න • ප්‍රශ්න කරන්න • පිළිතුරු බලන්න</p>
+</div>
+
+<script>
+(function(){
+var KEY='ishan-sinhala-v1';
+var LAB=['අ','ආ','ඇ'];
+var SECS=['sandhi','vibhakti','samasa'];
+var T=function(q,a){return {q:q,a:a};};
+var P=function(q,o,a){return {q:q,o:o,a:a};};
+var M=function(tag,q,o,a){return {tag:tag,q:q,o:o,a:a};};
+
+var D={
+sandhi:{
+  name:'සන්ධි',
+  blurb:'වචන දෙකක් එක් වී එක් වචනයක් වීමේ දී ඇතිවන වෙනස්කම් — උප පාඩම් 11',
+  sub:function(L){return '01 සන්ධි පාඩම • උප පාඩම '+(L.sn||L.n);},
+  qtitle:'සන්ධි — ප්‍රශ්න පත්‍ර බහුවරණ',
+  lessons:[
+    {n:'1',t:'ස්වර සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'ස්වරයකින් අවසන් වන (හෝ ව්‍යඤ්ජනයකින් අවසන් වන) පදයක් ස්වරයකින් පටන් ගන්නා පදයක් සමඟ එක් වීමෙන් වෙනස්කම් වීම ස්වර සන්ධියයි.',
+     items:[T('වයස් + ඇති','වයසැති'),T('ඔවුන් + ඔවුන්','ඔවුනොවුන්')]},
+    {n:'2',t:'පූර්වස්වරලෝප සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'පළමු පදයේ අග ස්වරය ලෝප වී, දෙවන පදයේ මුල ස්වරය රැඳේ.',
+     items:[T('වෙද + ඇදුරු','වෙදැදුරු'),T('සුරු + අත','සුරත')]},
+    {n:'3',t:'පරස්වරලෝප සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'දෙවන පදයේ මුල ස්වරය ලෝප වී, පළමු පදයේ අග ස්වරය රැඳේ.',
+     items:[T('සුර + අගන','සුරඟන'),T('සිහ + අසුන','සිහසුන')]},
+    {n:'4',t:'ගාත්‍රාක්ෂර ලෝප සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'පළමු පදයේ අග ගාත්‍රාක්ෂරයක් (ඟ, ඳ වැනි) ලෝප වී එක් වේ.',
+     items:[T('ළිඳ + පඩිය','ළිංපඩිය'),T('මඟ + මුලා','මංමුලා')]},
+    {n:'5',t:'ස්වරාදේශ සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'ස්වර දෙකක් එක් වී වෙනත් ස්වරයක් ආදේශ වේ (අ+උ = ඕ, අ+ඉ = ඒ, එ+අ = ඇ).',
+     items:[T('අරුණ + උදය','අරුණෝදය'),T('සුර + ඉන්ද්‍ර','සුරේන්ද්‍ර'),T('දෙ + අත','දෑත')]},
+    {n:'5+',sn:'5 (අතුරු)',t:'සමාන ස්වර දීර්ඝ සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'එකම ජාතියේ ස්වර දෙකක් එක් වී දීර්ඝ ස්වරයක් වේ (අ+අ = ආ, ඉ+ඉ = ඊ, උ+උ = ඌ).',
+     items:[T('බුද්ධි + ඉන්ද්‍රිය','බුද්ධීන්ද්‍රිය'),T('ගුරු + උපහාර','ගුරූපහාර')]},
+    {n:'6',t:'ගාත්‍රාදේශ සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'පරපදයේ මුල ව්‍යඤ්ජනයට වෙනත් ව්‍යඤ්ජනයක් ආදේශ වේ (ක→ව, ග→ජ/ඟ, ස→න්ස).',
+     items:[T('දඩ + කම්','දඩයම්'),T('සිතු + කම්','සිතුවම්'),T('රද් + ගම','රත්ගම'),T('ගම් + ගොඩ','ගංගොඩ'),T('පස් + සිය','පන්සිය')]},
+    {n:'7',t:'පූර්වරූප සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'පළමු පදයේ අග ව්‍යඤ්ජනය දෙවන පදයේ මුල ව්‍යඤ්ජනය බවට පත් වේ (පූර්ව පදයේ රූපය රැඳේ).',
+     items:[T('මත් + හල','මත්තල'),T('ගෙත් + කම්','ගෙත්තම්')]},
+    {n:'8',t:'පරරූප සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'පළමු පදයේ අග ව්‍යඤ්ජනය දෙවන පදයේ මුල ව්‍යඤ්ජනයට පත් වී ද්විත්ව වේ (පර පදයේ රූපය රැඳේ).',
+     items:[T('දුක් + පත්','දුප්පත්'),T('කන් + මුල','කම්මුල')]},
+    {n:'9',t:'ද්විත්වරූප සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'පළමු පදයේ අග ව්‍යඤ්ජනය දෙවන පදයේ මුල ස්වරය සමඟ ද්විත්ව වේ.',
+     items:[T('පොල් + අත්ත','පොල්ලත්ත'),T('පොත් + අල්මාරිය','පොත්තල්මාරිය'),T('කොස් + ඇට','කොස්සැට')]},
+    {n:'10',t:'ආගම සන්ධිය',kind:'type',hd:'සන්ධි කර ලියන්න',
+     rule:'ස්වර දෙකක් අතර ය, ව, ර වැනි ව්‍යඤ්ජනයක් අලුතින් පැමිණේ.',
+     items:[T('පුන + උප්පත්ති','පුනරුප්පත්ති'),T('කටු + අත්ත','කටුවත්ත'),T('දෙ + ආකාර','දෙයාකාර')]}
+  ],
+  mcq:[
+    M('ප.ප. 2016 I-24','පූර්ව ස්වර ලෝප සන්ධියට උදාහරණයක් වන්නේ,',['නියංසාය','සුරත','නිරවුල්','මලසුන'],2),
+    M('ප.ප. 2022 I-28','පූර්ව ස්වර ලෝප සන්ධියට හා පරස්වර ලෝප සන්ධියට අදාළ නිදසුන් පිළිවෙලින්,',['ඇදුරුතුමා, මැදැඟිල්ල','මැදැඟිල්ල, පිනැති','ඇදුරුතුමා, පිනැති','මැදැඟිල්ල, ඇදුරුතුමා'],4),
+    M('ප.ප. 2017 I-24*','ස්වරාදේශ සන්ධියට උදාහරණයක් නොවන්නේ,',['දෑත','අරුණෝදය','මහේශ්වර','පලාපල'],4),
+    M('ප.ප. 2018 I-28','A - දෑස - ස්වරාදේශ සන්ධිය; B - පොල්ලත්ත - පරරූප සන්ධිය; C - මලසුන - ස්වර සන්ධිය; D - මුනිතුමා - පූර්ව ස්වර ලෝප සන්ධිය. A, B, C, D අතරින් නිවැරදි වන්නේ,',['A හා B පමණි.','A හා C පමණි.','B හා C පමණි.','C හා D පමණි.'],2),
+    M('ප.ප. 2019 I-28*','පූර්ව ස්වර ලෝප සන්ධියට හා ස්වර සන්ධියට අදාළ නිදසුන් පිළිවෙලින් දැක්වෙන්නේ,',['මුනිතුමා, මුලසුන','දකුණත, මුනිතුමා','මුලසුන, මුනිතුමා','දකුණත, මුලසුන'],4),
+    M('ප.ප. 2023 I-28','ආගම සන්ධියට හා ස්වරාදේශ සන්ධියට අදාළ නිදසුන් පිළිවෙලින්,',['මහෝපකාර, නිරවුල්','නිරවුල්, පන්තිස්','නිරවුල්, මහෝපකාර','පන්තිස්, මහෝපකාර'],3)
+  ]
+},
+vibhakti:{
+  name:'විභක්ති',
+  blurb:'නාම පදයක් වාක්‍යයේ කරන කාර්යය දක්වන ආකාර 9',
+  sub:function(L){return '02 විභක්ති පාඩම • වර්ගය '+L.n;},
+  qtitle:'විභක්ති — ප්‍රශ්න පත්‍ර බහුවරණ',
+  lessons:[
+    {n:'1',t:'ප්‍රථමා විභක්තිය',kind:'pick',hd:'ප්‍රථමා විභක්තිය තෝරන්න',
+     rule:'ක්‍රියාව කරන්නා (කර්තෘ) හෝ කර්මවාච්‍යයේ දී ක්‍රියාවට ලක්වන්නා දක්වයි.',form:'නිර්විභක්තික/ප්‍රථමා — ළමයා, බල්ලා, අම්මා',
+     items:[P('දෙමව්පියෝ දරුවන් යහමග යවති.',['දෙමව්පියෝ','දරුවන්'],0),P('ගොවියන් විසින් කුඹුරු වපුරනු ලබයි.',['ගොවියන් විසින්','කුඹුරු'],1)]},
+    {n:'2',t:'කර්ම විභක්තිය',kind:'pick',hd:'කර්ම විභක්තිය තෝරන්න',
+     rule:'ක්‍රියාව යම් දෙයකට/කෙනෙකුට සිදුවන බව (කර්මය) දක්වයි.',form:'-න් — බල්ලන්, ළමයින්, ගස්',
+     items:[P('ගුරුවරු සිසුන් හික්මවති.',['ගුරුවරු','සිසුන්'],1),P('වෛද්‍යවරු රෝගීන් සුවපත් කරති.',['වෛද්‍යවරු','රෝගීන්'],1)]},
+    {n:'3',t:'කර්තෘ විභක්තිය',kind:'pick',hd:'කර්තෘ විභක්තිය තෝරන්න',
+     rule:'කර්මවාච්‍ය වාක්‍යයක දී ක්‍රියාව කරන්නා දක්වයි. "විසින්" යෙදේ.',form:'විසින් — රජු විසින්, ළමයින් විසින්',
+     items:[P('කුරුල්ලන් විසින් පැටවුන් පෝෂණය කෙරෙති.',['කුරුල්ලන් විසින්','පැටවුන්'],0),P('ශිෂ්‍යයන් විසින් ගුරුවරු නමදිනු ලබති.',['ශිෂ්‍යයන් විසින්','ගුරුවරු'],0)]},
+    {n:'4',t:'කරණ විභක්තිය',kind:'pick',hd:'කරණ විභක්තිය තෝරන්න',
+     rule:'ක්‍රියාව කරන උපකරණය/මාධ්‍යය දක්වයි.',form:'◌ෙන්, -න් — පිහියෙන්, අතින්, කඩුවෙන්',
+     items:[P('පියවරු බසයෙන් කාර්යාලයට යති.',['පියවරු','බසයෙන්','කාර්යාලයට'],1),P('ඔහු දුරකථනයෙන් මා ඇමතුවේය.',['ඔහු','දුරකථනයෙන්','මා'],1)]},
+    {n:'5',t:'සම්ප්‍රදාන විභක්තිය',kind:'pick',hd:'සම්ප්‍රදාන විභක්තිය තෝරන්න',
+     rule:'යමක් දෙන/පිරිනමන කෙනා හෝ අරමුණ දක්වයි.',form:'-ට — මිත්‍රයාට, අම්මාට, දරුවන්ට',
+     items:[P('ඇය දෙවියන්ට පුද පූජා පවත්වයි.',['ඇය','දෙවියන්ට','පුද පූජා'],1),P('විදුහල්පතිතුමා ගුරුවරුන්ට විශේෂ උපදෙස් සපයයි.',['විදුහල්පතිතුමා','ගුරුවරුන්ට','විශේෂ උපදෙස්'],1)]},
+    {n:'6',t:'අවධි විභක්තිය',kind:'pick',hd:'අවධි විභක්තිය තෝරන්න',
+     rule:'ඉවත් වීම, වෙන් වීම, ආරම්භය (පටන්) දක්වයි.',form:'◌ෙන්, -න් — ගසෙන්, ගෙයින්, පටන්',
+     items:[P('අනවසර වෙළෙන්දෝ පදික වේදිකාවෙන් ඉවත් වූහ.',['අනවසර වෙළෙන්දෝ','පදික වේදිකාවෙන්'],1),P('ගීතය අවසානයේ ගායිකාව තරග පිටියෙන් ඉවත් වූවාය.',['ගීතය','ගායිකාව','තරග පිටියෙන්'],2)]},
+    {n:'7',t:'සම්බන්ධ විභක්තිය',kind:'pick',hd:'සම්බන්ධ විභක්තිය තෝරන්න',
+     rule:'අයිතිය/සම්බන්ධය දක්වයි.',form:'-ගේ, -හි — අම්මාගේ, රජුගේ, ගසේ',
+     items:[P('නිර්මාණකරුවා දරුවන්ගේ අදහස් වැදගත් බව පිළිගත්තේය.',['නිර්මාණකරුවා','දරුවන්ගේ'],1),P('එම චිත්‍රය ඔහුගේ බව මම දැන සිටිමි.',['එම චිත්‍රය','ඔහුගේ','මම'],1)]},
+    {n:'8',t:'ආධාර විභක්තිය',kind:'pick',hd:'ආධාර විභක්තිය තෝරන්න',
+     rule:'ක්‍රියාව සිදුවන ස්ථානය/කාලය දක්වයි.',form:'-හි, ◌ෙහි, ◌ෙ — ගෙදරහි, ගඟේ, ගෙයි',
+     items:[P('ශිෂ්‍යයෝ පන්ති කාමරයෙහි සෙල්ලම් කරති.',['ශිෂ්‍යයෝ','පන්ති කාමරයෙහි'],1),P('ඇය වනයේ පිපි මලක් ලෙස හැඳ පැළඳ සිටියාය.',['ඇය','වනයේ','මලක් ලෙස'],1)]},
+    {n:'9',t:'ආලපන විභක්තිය',kind:'pick',hd:'ආලපන විභක්තිය තෝරන්න',
+     rule:'කෙනෙකුට කතා කිරීම/අමතන්නා දක්වයි.',form:'-නි, ◌ෙනි, -ඕ — දරුවනි, මිත්‍රයෝ',
+     items:[P('පාරිභෝගිකයිනි සවන් දෙන්න. මේ සියලු වට්ටම් පිළිගන්න.',['පාරිභෝගිකයිනි','වට්ටම්'],0),P('කුමරුනි මේ සියලු ත්‍යාග පිළිගන්න.',['කුමරුනි','ත්‍යාග'],0)]}
+  ],
+  mcq:[
+    M('ප.ප. 2016 I-11','"පොලිස් නිලධාරීන් විසින් සිදුකරන ලද මෙහෙයුමේ දී සොරුන් පැනගිය ද සොරාගත් භාණ්ඩ සොයා ගැනිණි." මෙහි උක්තය වන්නේ,',['සොරාගත් භාණ්ඩ ය.','මෙහෙයුමේ දී ය.','පොලිස් නිලධාරීන් ය.','සොරුන් ය.'],1),
+    M('ප.ප. 2016 I-12','"මිනිසාගේ" යන පදයේ ප්‍රකෘතිය හා ප්‍රත්‍යය වෙන් කළ විට නිවැරදි වන්නේ,',['මිනි + සාගේ','මිනිසා + ගේ','මිනිස් + ආගේ','මිනිසා + අගේ'],3),
+    M('ප.ප. 2016 I-13','"නිලධාරීන් විසින් ව්‍යාපෘති වාර්තා ඉදිරිපත් කරන ලදී." මෙහි "නිලධාරීන්" අයත් වන විභක්තිය,',['ප්‍රථමා ය.','කර්තෘ ය.','කර්ම ය.','කරණ ය.'],2),
+    M('ප.ප. 2017 I-13','"මගීහු දුම්රිය මාර්ගයෙන් ඉවත් වූහ." මෙහි "දුම්රිය මාර්ගයෙන්" අයත් වන්නේ,',['සම්ප්‍රදාන විභක්තියට ය.','කර්තෘ විභක්තියට ය.','අවධි විභක්තියට ය.','ප්‍රථමා විභක්තියට ය.'],3),
+    M('ප.ප. 2018 I-13','"භයානක වග වලස් ආදීහු වනයෙහි ඔබ-මොබ සැරි සරති." "වනයෙහි" යන්නෙහි විභක්තිය,',['සම්බන්ධ','ආධාර','සම්ප්‍රදාන','කර්ම'],2),
+    M('ප.ප. 2020 I-12','"කුරුල්ලෝ සන්ධ්‍යා කාලයේ අහසෙහි පියාසර කරති." "අහසෙහි" යන්නෙහි විභක්තිය,',['කරණ','කර්තෘ','අවධි','ආධාර'],4),
+    M('ප.ප. 2024 I-12','"අතරමං වුණු ළමයි දින දෙකකට පසු වනයෙන් එළියට පැමිණියහ." "වනයෙන්" යන්නෙහි විභක්තිය,',['අවධි','කරණ','ආධාර','කර්ම'],1),
+    M('ප.ප. 2019 I-12*','"නළුනිළියෝ නාට්‍යාවසානයෙහි වේදිකාවෙන් ඉවත් ව ගියහ." "වේදිකාවෙන්" යන්නෙහි විභක්තිය,',['කර්ම','කරණ','ආධාර','අවධි'],4),
+    M('ප.ප. 2025 I-13*','"සේවකයෝ රාජකාරි නිමා කර කාර්යාලයෙන් පිටත් වූහ." "කාර්යාලයෙන්" යන්නෙහි විභක්තිය,',['අවධි','ආධාර','සම්ප්‍රදාන','කර්ම'],1),
+    M('පුහුණු','"ගුරුතුමා ළමයාට පොත දුන්නා." "ළමයාට" යන්නෙහි විභක්තිය,',['කර්ම','කරණ','සම්ප්‍රදාන','අවධි'],3)
+  ]
+},
+samasa:{
+  name:'සමාස',
+  blurb:'පද දෙකක් හෝ කිහිපයක් එක් වී එක් පදයක් වීම — වර්ග 5',
+  sub:function(L){return '03 සමාස පාඩම • වර්ගය '+L.n;},
+  qtitle:'සමාස — ප්‍රශ්න පත්‍ර බහුවරණ',
+  lessons:[
+    {n:'1',t:'විශේෂණ සමාසය',kind:'pick',hd:'විශේෂණ සමාසය තෝරන්න',
+     rule:'විශේෂණයක් (නාම විශේෂණ) නාමයක් සමඟ එක් වීමයි. රතු + මල = රතුමල; මහ + ගෙදර = මහගෙදර.',
+     items:[P('ඇය නිල්මලක් පැළඳ ශාලාවට පිවිසියාය.',['ඇය','නිල්මලක්'],1),P('විශාලා නුවර වැසියෝ තුන්බිය නිසා බොහෝ පීඩාවට පත්වූහ.',['වැසියෝ','තුන්බිය'],1)]},
+    {n:'2',t:'අව්‍යය සමාසය',kind:'pick',hd:'අව්‍යය සමාසය තෝරන්න',
+     rule:'උප, අනු, අති, අධි වැනි අව්‍යය පදයක් නාමයක් හා එක් වීමයි. අධි + රාජ = අධිරාජ; අනු + ගාමී = අනුගාමී.',
+     items:[P('සංගමයේ උපසභාපති ලෙස ඔහු පත්විය.',['උපසභාපති','සංගමයේ'],0),P('වනාන්තර එළි කිරීම නුසුදුසු බව ඔවුහු තරයේ පිළිගත්හ.',['වනාන්තර','නුසුදුසු'],1)]},
+    {n:'3',t:'විභක්ති සමාසය',kind:'pick',hd:'විභක්ති සමාසය තෝරන්න',
+     rule:'පද දෙක අතර විභක්ති ප්‍රත්‍යයක් (ගේ, ට, ◌ෙන් ආදිය) ලෝප වී එක් වීමයි. රජුගේ පුත්‍රයා = රාජපුත්‍ර; ගඟේ දිය = ගඟදිය.',
+     items:[P('ඔවුහු මුවමස් කෑමට ප්‍රිය බව ගම්මු දනිති.',['ඔවුහු','මුව මස්'],1),P('වැහිදිය ලබා ගැනීමට පැරැන්නෝ දෙවියන්ට යාඥා කළහ.',['වැහිදිය','දෙවියන්ට'],0)]},
+    {n:'4',t:'අන්‍යාර්ථ සමාසය',kind:'pick',hd:'අන්‍යාර්ථ සමාසය තෝරන්න',
+     rule:'එක් වන පද දෙකෙන් නොව, තුන්වන පදයක් (අන්‍ය) අදහස් කෙරේ. ලම්බෝදර = විශාල බඩක් ඇත්තා (ගණදෙවි); පීතාම්බර = කහ වස්ත්‍ර ඇඳ සිටින්නා.',
+     items:[P('දහසක් තරු පිරිවරා තාරපති අහසේ බබලයි.',['තරු','තාරපති'],1),P('දසබලධාරී උතුමන් වැඳ පුදා ගැනීමට සැදැහැවත්තු අනුරාධපුරයට යති.',['දසබලධාරී','සැදැහැවත්තු'],0)]},
+    {n:'5',t:'ද කාරාර්ථ සමාසය',kind:'pick',hd:'ද කාරාර්ථ සමාසය තෝරන්න',
+     rule:'"ද" යන අර්ථයෙන් පද දෙකක් හෝ කිහිපයක් සමුච්චය වීමයි. අම්මා ද තාත්තා ද = අම්මාතාත්තා; මල් ද ගෙඩි ද = මල්ගෙඩි.',
+     items:[P('දරුදැරියෝ උද්යෝගයෙන් විභාගයට සූදානම් වූහ.',['දරුදැරියෝ','විභාගයට'],0),P('කුඩා ළමෝ තෙල්මල්පහන් රැගෙන පෙළට පන්සල් යති.',['තෙල්මල්පහන්','කුඩා ළමෝ'],0)]}
+  ],
+  mcq:[
+    M('ප.ප. 2017 I-10','"තාරාපති" යන වචනය අයත් වන්නේ,',['විශේෂණ සමාසයට ය.','ද කාරාර්ථ සමාසයට ය.','අන්‍යාර්ථ සමාසයට ය.','විභක්ති සමාසයට ය.'],3),
+    M('ප.ප. 2017 I-18','පද කිහිපයක් කැටි කොට ගැනීමෙන් තනි පදයක් බවට සකස් වීම,',['තද්ධිත නාමයි.','සමාස නාමයි.','කෘදන්ත නාමයි.','සර්ව නාමයි.'],2),
+    M('ප.ප. 2018 I-10','"රතුපුල්" යන වචනය අයත් වන්නේ,',['අන්‍යාර්ථ සමාසයට ය.','විශේෂණ සමාසයට ය.','විභක්ති සමාසයට ය.','අව්‍යය සමාසයට ය.'],2),
+    M('ප.ප. 2020 I-13','"නවනිවෙස" යන්න අයත් වන්නේ,',['විශේෂණ සමාසයට ය.','විභක්ති සමාසයට ය.','අව්‍යය සමාසයට ය.','අන්‍යාර්ථ සමාසයට ය.'],1),
+    M('ප.ප. 2022 I-13','"පොල්තෙල්" යන්න අයත් වන්නේ,',['විශේෂණ සමාසයට ය.','ද කාරාර්ථ සමාසයට ය.','අන්‍යාර්ථ සමාසයට ය.','විභක්ති සමාසයට ය.'],4),
+    M('ප.ප. 2023 I-13','"දසදෙස" යන්න අයත් වන්නේ,',['විභක්ති සමාසයට ය.','විශේෂණ සමාසයට ය.','අන්‍යාර්ථ සමාසයට ය.','අව්‍යය සමාසයට ය.'],2),
+    M('ප.ප. 2024 I-13','"සුනිමල" යන්න අයත් සමාසය,',['විශේෂණ','විභක්ති','අන්‍යාර්ථ','අව්‍යය'],4),
+    M('ප.ප. 2016 I-10','"අනවශ්‍ය" යන වචනය අයත් වන්නේ,',['විශේෂණ සමාසයට ය.','විභක්ති සමාසයට ය.','අන්‍යාර්ථ සමාසයට ය.','අව්‍යය සමාසයට ය.'],4),
+    M('ප.ප. 2025 I-11*','"ඇළ දොළ" යන්න අයත් වන්නේ,',['අන්‍යාර්ථ සමාසයට ය.','විභක්ති සමාසයට ය.','ද කාරාර්ථ සමාසයට ය.','අව්‍යය සමාසයට ය.'],3)
+  ]
+}
+};
+
+var VIB_TABLE=[
+ ['ප්‍රථමා','කර්තෘ, හෝ කර්මවාච්‍යයේ ක්‍රියාවට ලක්වන්නා','ළමයා, බල්ලා, අම්මා'],
+ ['කර්ම','ක්‍රියාව සිදුවන දෙය / කෙනා (කර්මය)','-න්: බල්ලන්, ළමයින්, ගස්'],
+ ['කර්තෘ','කර්මවාච්‍යයේ ක්‍රියාව කරන්නා','විසින්: රජු විසින්'],
+ ['කරණ','ක්‍රියාව කරන උපකරණය / මාධ්‍යය','◌ෙන්, -න්: පිහියෙන්, අතින්'],
+ ['සම්ප්‍රදාන','දෙන / පිරිනමන කෙනා හෝ අරමුණ','-ට: මිත්‍රයාට, අම්මාට'],
+ ['අවධි','ඉවත් වීම, වෙන් වීම, ආරම්භය','◌ෙන්, -න්: ගසෙන්, ගෙයින්, පටන්'],
+ ['සම්බන්ධ','අයිතිය / සම්බන්ධය','-ගේ, -හි: අම්මාගේ, රජුගේ'],
+ ['ආධාර','ක්‍රියාව සිදුවන ස්ථානය / කාලය','-හි, ◌ෙහි, ◌ෙ: ගෙදරහි, ගඟේ, ගෙයි'],
+ ['ආලපන','කෙනෙකුට කතා කිරීම / අමතන්නා','-නි, ◌ෙනි, -ඕ: දරුවනි, මිත්‍රයෝ']
+];
+
+var S={chk:{},ex:{},mq:{}};
+var ITEMS={};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);S={chk:o.chk||{},ex:o.ex||{},mq:o.mq||{}};}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function norm(s){return (s||'').normalize('NFC').replace(/[\s​-‍⁠﻿]/g,'');}
+
+function exInner(id){
+  var it=ITEMS[id],st=S.ex[id]||{},h='',fb='';
+  if(it.kind==='type'){
+    var done=st.st==='ok'||st.st==='rev';
+    if(st.st==='ok')fb='<p class="fb ok"><b>නිවැරදියි</b> · '+esc(it.a)+'</p>';
+    else if(st.st==='no')fb='<p class="fb no">තවම ගැළපෙන්නේ නැහැ. නැවත උත්සාහ කරන්න, නැතිනම් &ldquo;පිළිතුර බලන්න&rdquo; ඔබන්න.</p>';
+    else if(st.st==='rev')fb='<p class="fb rev">පිළිතුර · <b>'+esc(it.a)+'</b></p>';
+    h='<div class="row"><label class="q" for="in-'+id+'">'+esc(it.q)+' =</label><input id="in-'+id+'" data-id="'+id+'" type="text" value="'+esc(st.v||'')+'" autocomplete="off" autocapitalize="off" spellcheck="false"'+(done?' readonly':'')+'></div>'+
+      '<div class="btns"><button type="button" class="btn pri" data-act="check" data-id="'+id+'"'+(done?' disabled':'')+'>පරීක්ෂා කරන්න</button>'+
+      '<button type="button" class="btn" data-act="reveal" data-id="'+id+'"'+(done?' disabled':'')+'>පිළිතුර බලන්න</button>'+
+      (st.st?'<button type="button" class="btn ghost" data-act="exreset" data-id="'+id+'">මකන්න</button>':'')+'</div>'+fb;
+    return h;
+  }
+  var ans=st.p!=null;
+  var o=it.o.map(function(t,i){
+    var c='';if(ans){if(i===it.a)c=' ok';else if(i===st.p)c=' no';}
+    return '<button type="button" class="opt'+c+'" data-act="pick" data-id="'+id+'" data-i="'+i+'"'+(ans?' disabled':'')+'><b>'+LAB[i]+' -</b> '+esc(t)+'</button>';
+  }).join('');
+  if(ans){
+    fb=st.p===it.a?'<p class="fb ok"><b>නිවැරදියි</b></p>':'<p class="fb no">නිවැරදි පිළිතුර · <b>'+LAB[it.a]+' - '+esc(it.o[it.a])+'</b></p>';
+    fb+='<div class="btns"><button type="button" class="btn ghost" data-act="exreset" data-id="'+id+'">නැවත උත්සාහ කරන්න</button></div>';
+  }
+  return '<p class="q">'+esc(it.q)+'</p><div class="opts">'+o+'</div>'+fb;
+}
+function mqInner(id){
+  var it=ITEMS[id],p=S.mq[id],ans=p!=null;
+  var o=it.o.map(function(t,i){
+    var c='';if(ans){if(i+1===it.a)c=' ok';else if(i+1===p)c=' no';}
+    return '<button type="button" class="mo'+c+'" data-act="mq" data-id="'+id+'" data-i="'+(i+1)+'"'+(ans?' disabled':'')+'><span class="mn">('+(i+1)+')</span><span>'+esc(t)+'</span></button>';
+  }).join('');
+  var fb='';
+  if(ans){
+    fb=(p===it.a?'<p class="fb ok"><b>නිවැරදියි</b></p>':'<p class="fb no">නිවැරදි පිළිතුර · <b>('+it.a+') '+esc(it.o[it.a-1])+'</b></p>')+
+      '<div class="btns"><button type="button" class="btn ghost" data-act="mqreset" data-id="'+id+'">නැවත උත්සාහ කරන්න</button></div>';
+  }
+  return '<div class="mqh"><span class="mqn">'+it.n+'</span><span class="tag">'+esc(it.tag)+'</span></div><p class="q">'+esc(it.q)+'</p><div class="mos">'+o+'</div>'+fb;
+}
+function refresh(id){
+  var el=document.querySelector('[data-item="'+id+'"]');
+  if(el)el.innerHTML=ITEMS[id].kind==='mcq'?mqInner(id):exInner(id);
+}
+var CHKS=['පාඩම කියෙව්වා','ප්‍රශ්න කළා','පිළිතුරු පරීක්ෂා කළා','නැවත බලන්න ඕන'];
+function lessonHTML(sec,i,L){
+  var lid=sec+'-L'+i,c=S.chk[lid]||[];
+  var exs=L.items.map(function(x,j){
+    var id=sec+'-E'+i+'-'+j;
+    ITEMS[id]={kind:L.kind,q:x.q,a:x.a,o:x.o};
+    return '<div class="ex" data-item="'+id+'">'+exInner(id)+'</div>';
+  }).join('');
+  var chips=CHKS.map(function(t,k){return '<button type="button" class="chk" data-act="chk" data-lid="'+lid+'" data-k="'+k+'" aria-pressed="'+(c[k]?'true':'false')+'">'+t+'</button>';}).join('');
+  return '<details class="lesson"'+(i===0?' open':'')+'><summary><span class="num">'+L.n+'</span>'+
+    '<span class="ttl"><small>'+D[sec].sub(L)+'</small><b>'+L.t+'</b></span><span class="st" data-st="'+lid+'"></span>'+
+    '<svg class="chev" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>'+
+    '<div class="body"><p class="rule">'+esc(L.rule)+'</p>'+(L.form?'<p class="form"><b>රූපය</b> — '+esc(L.form)+'</p>':'')+
+    '<h4 class="hd">'+esc(L.hd)+'</h4><div class="exs">'+exs+'</div><div class="checks">'+chips+'</div></div></details>';
+}
+function secHTML(sec){
+  var d=D[sec],h='<section class="sec sec-'+sec+'" id="sec-'+sec+'" hidden><div class="sec-head"><h2>'+d.name+'</h2><p>'+d.blurb+'</p></div>';
+  if(sec==='vibhakti'){
+    h+='<div class="tblwrap"><table><thead><tr><th>විභක්තිය</th><th>කාර්යය</th><th>රූපය / උදාහරණ</th></tr></thead><tbody>'+
+      VIB_TABLE.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('')+'</tbody></table></div>';
+  }
+  h+='<h3 class="h3">පාඩම් සහ පුහුණු</h3>'+d.lessons.map(function(L,i){return lessonHTML(sec,i,L);}).join('');
+  h+='<div class="qhead"><h3>'+d.qtitle+'</h3><span class="score" data-score="'+sec+'"></span></div>';
+  h+=d.mcq.map(function(m,i){
+    var id=sec+'-M'+i;ITEMS[id]={kind:'mcq',n:i+1,tag:m.tag,q:m.q,o:m.o,a:m.a};
+    return '<div class="mq" data-item="'+id+'">'+mqInner(id)+'</div>';
+  }).join('');
+  h+='<div class="btns"><button type="button" class="btn ghost" data-act="secreset" data-sec="'+sec+'">මෙම ප්‍රශ්න පත්‍ර යළි සකසන්න</button></div></section>';
+  return h;
+}
+function build(){
+  ITEMS={};
+  document.getElementById('main').innerHTML=SECS.map(secHTML).join('');
+}
+function upd(){
+  var tm=0,tc=0;
+  SECS.forEach(function(sec){
+    var d=D[sec],done=0;
+    d.lessons.forEach(function(L,i){
+      var lid=sec+'-L'+i,c=S.chk[lid]||[],ok=!!(c[0]&&c[1]&&c[2]);
+      if(ok)done++;
+      var st=document.querySelector('[data-st="'+lid+'"]');
+      if(st)st.innerHTML=(ok?'<span class="pill good">සම්පූර්ණයි</span>':'')+(c[3]?'<span class="pill warn">නැවත බලන්න</span>':'');
+    });
+    var pr=document.querySelector('[data-pr="'+sec+'"]');
+    pr.querySelector('i').style.width=(done/d.lessons.length*100)+'%';
+    pr.querySelector('span').textContent=done+'/'+d.lessons.length;
+    var a=0,c2=0;
+    d.mcq.forEach(function(m,i){var p=S.mq[sec+'-M'+i];if(p!=null){a++;if(p===m.a)c2++;}});
+    tm+=d.mcq.length;tc+=c2;
+    var sc=document.querySelector('[data-score="'+sec+'"]');
+    if(sc)sc.innerHTML='පිළිතුරු දී ඇත <b>'+a+'/'+d.mcq.length+'</b> · නිවැරදි <b>'+c2+'</b>';
+  });
+  document.getElementById('pr-mcq').textContent='ප්‍රශ්න පත්‍ර බහුවරණ: නිවැරදි '+tc+' / '+tm;
+}
+function showSec(){
+  var h=(location.hash||'').slice(1);
+  if(SECS.indexOf(h)<0)h='sandhi';
+  SECS.forEach(function(s){
+    document.getElementById('sec-'+s).hidden=(s!==h);
+    document.querySelector('.tab[data-sec="'+s+'"]').setAttribute('aria-current',s===h?'page':'false');
+  });
+}
+var resetTimer=null;
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');
+  if(!b)return;
+  var act=b.getAttribute('data-act'),id=b.getAttribute('data-id');
+  if(act==='chk'){
+    var lid=b.getAttribute('data-lid'),k=+b.getAttribute('data-k');
+    var c=S.chk[lid]||[false,false,false,false];
+    c[k]=!c[k];S.chk[lid]=c;save();
+    b.setAttribute('aria-pressed',c[k]?'true':'false');upd();
+  }else if(act==='check'){
+    var inp=document.getElementById('in-'+id),v=inp?inp.value:'';
+    if(!norm(v)){if(inp)inp.focus();return;}
+    S.ex[id]={v:v,st:norm(v)===norm(ITEMS[id].a)?'ok':'no'};save();refresh(id);
+    if(S.ex[id].st==='no'){var n=document.getElementById('in-'+id);if(n)n.focus();}
+  }else if(act==='reveal'){
+    S.ex[id]={v:(S.ex[id]&&S.ex[id].v)||'',st:'rev'};save();refresh(id);
+  }else if(act==='exreset'){
+    delete S.ex[id];save();refresh(id);
+  }else if(act==='pick'){
+    S.ex[id]={p:+b.getAttribute('data-i')};save();refresh(id);
+  }else if(act==='mq'){
+    S.mq[id]=+b.getAttribute('data-i');save();refresh(id);upd();
+  }else if(act==='mqreset'){
+    delete S.mq[id];save();refresh(id);upd();
+  }else if(act==='secreset'){
+    var sec=b.getAttribute('data-sec');
+    D[sec].mcq.forEach(function(m,i){var q=sec+'-M'+i;delete S.mq[q];refresh(q);});
+    save();upd();
+  }else if(act==='resetall'){
+    if(b.getAttribute('data-armed')!=='1'){
+      b.setAttribute('data-armed','1');b.textContent='ස්ථිරද? නැවත ඔබන්න';
+      clearTimeout(resetTimer);
+      resetTimer=setTimeout(function(){b.removeAttribute('data-armed');b.textContent='ප්‍රගතිය මකන්න';},4000);
+    }else{
+      clearTimeout(resetTimer);
+      b.removeAttribute('data-armed');b.textContent='ප්‍රගතිය මකන්න';
+      S={chk:{},ex:{},mq:{}};save();build();showSec();upd();
+    }
+  }
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.matches&&t.matches('input[data-id]')){
+    var id=t.getAttribute('data-id');
+    S.ex[id]=S.ex[id]||{};S.ex[id].v=t.value;save();
+  }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('input[data-id]')){
+    var btn=document.querySelector('[data-act="check"][data-id="'+e.target.getAttribute('data-id')+'"]');
+    if(btn&&!btn.disabled)btn.click();
+  }
+});
+window.addEventListener('hashchange',function(){
+  showSec();
+  var s=document.getElementById('sentinel'),top=s.getBoundingClientRect().top+window.scrollY;
+  if(window.scrollY>top)window.scrollTo(0,top);
+});
+load();build();showSec();upd();
+})();
+</script>
+
+</body></html>
